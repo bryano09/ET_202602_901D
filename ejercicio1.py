@@ -39,35 +39,76 @@ def agregar_equipo(equipos, mantenimiento, codigo, nombre, area, marca, clasific
     print("a")
 
 def unidades_area(equipos, mantenimiento, area):
-    area = input("ingrese el area del equipo que busca: ")
-    for i in len(equipos):
-        if
+    area = input("ingrese el area del equipo que busca: ").lower()
+    for i in equipos:
+        if area == mantenimiento[1]:
+            print(mantenimiento[1])
+        
 
         
 
 def busqueda_precio(equipos, mantenimiento, p_min, p_max):
-    print("a")
+    while True:
+        try:
+            p_max=int(input("ingrese el precio maximo: "))
+
+            if p_max < 0:
+                print("precio maximo invalido")
+                return
+        except ValueError:
+            print("ingrese un valor entero positivo")
+        try:
+            p_min=int(input("ingrese el precio minimo: "))
+
+            if p_min > p_max:
+                print("el preocio minimo no puede ser mayor que el precio maximo")
+                return
+        except ValueError:
+            print("ingrese un valor entero positivo")
+
+        
 
 def buscar_codigo(diccionario, codigo):
-    print("a")
+    codigo=input("ingrese el codigo del producto:").strip()
+    for diccionario in equipos:
+         
 
 def acualizar_pecio(mantenimiento, codigo,nuevo_precio):
-    print("a")
+    codigo=input("ingrese el codigo del equipo: ").strip()
+    nuevo_precio=int(input("ingrese el nuevo precio: "))
+    for i in mantenimiento:
+        if codigo == [i]:
+            mantenimiento[1] == nuevo_precio
+    
 
 def eliminar_equipo(equipo, mantenimiento, codigo):
-    print("a")
+    codigo=input("ingrese el codigo del equipo: ")
+    for i in equipo:
+        if [i] == codigo:
+            del [i]
+            print("equipo eliminado.")
+        else:
+            print("el codigo no existe")
 
 
-opc=leer_opc()
 while True:
+
+    menu()
+    opc=leer_opc()
+
     if opc == 1:
         unidades_area(equipos, mantenimiento, area)
     elif opc ==2:
         busqueda_precio(equipos, mantenimiento, p_min, p_max)
     elif opc ==3:
-        buscar_codigo()
+        buscar_codigo(diccionario, codigo)
         acualizar_pecio(mantenimiento, codigo,nuevo_precio)
     elif opc ==4:
         agregar_equipo(equipos, mantenimiento, codigo, nombre, area, marca, clasificacion, requiere_calibracion, proveedor, costo_revision, unidades_disponibles)
     elif opc ==5:
         eliminar_equipo(equipo, mantenimiento, codigo)
+    elif opc ==6:
+        print("Programa finalizado.")
+        break
+    else:
+        print("opcion no valida")
